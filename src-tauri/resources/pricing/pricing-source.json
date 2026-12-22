@@ -1,13 +1,13 @@
 {
   "source_repo": "BerriAI/litellm",
   "source_path": "model_prices_and_context_window.json",
-  "commit_sha": "6627d4f61848a467a11931acda439426273bffc4",
-  "committed_at": "2026-11-25T02:24:05.000Z",
-  "generated_at": "2026-11-25T03:36:01.066Z",
-  "upstream_sha256": "9c955c53ac9b2c794afd597bab560af8a63a9b23b21334083ec52201c069f60a",
-  "upstream_bytes": 5193492,
-  "snapshot_sha256": "df18e791d7386e3829bbd46a146c4b9bee1f96a2d36cf7ec57d0b35fd987e1bb",
-  "snapshot_bytes": 3953856,
-  "entries": 7169,
+  "commit_sha": "cc12471ee87f9d0eb0e304de3b830d0fbb8196d7",
+  "committed_at": "2026-12-22T04:48:32.000Z",
+  "generated_at": "2026-12-22T05:28:33.693Z",
+  "upstream_sha256": "40c0063ec513c364855f88d8c7292bd4c17f0bb8796fa14740c9144ea1dd1047",
+  "upstream_bytes": 6477415,
+  "snapshot_sha256": "ddcacd8e0b4bc216fff443d8c3c107f32b0ffa52e9bff8dbbe297599bd269ab6",
+  "snapshot_bytes": 4927646,
+  "entries": 7679,
   "license": "MIT"
 }

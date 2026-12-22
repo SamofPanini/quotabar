@@ -346,6 +346,9 @@ mod tests {
             "gpt-6.1-terra",
             "gpt-6.2-sol",
             "gpt-6.2-astra",
+            "gpt-6.3-astra",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
         ] {
             assert!(pricing.contains_key(model), "missing {model}");
         }
@@ -363,6 +366,57 @@ mod tests {
             ("output_cost_per_token_above_272k_tokens", 1.5e-5),
         ] {
             assert_eq!(model[field].as_f64(), Some(expected), "{field}");
+        }
+    }
+
+    #[test]
+    fn gpt_6_3_astra_snapshot_prices_cover_short_and_long_context() {
+        let pricing: Value = serde_json::from_slice(SNAPSHOT).unwrap();
+        let model = &pricing["gpt-6.3-astra"];
+        for (field, expected) in [
+            ("input_cost_per_token", 8e-6),
+            ("cache_read_input_token_cost", 4e-7),
+            ("output_cost_per_token", 4e-5),
+            ("input_cost_per_token_above_272k_tokens", 1.6e-5),
+            ("cache_read_input_token_cost_above_272k_tokens", 8e-7),
+            ("output_cost_per_token_above_272k_tokens", 6e-5),
+        ] {
+            assert_eq!(model[field].as_f64(), Some(expected), "{field}");
+        }
+    }
+
+    #[test]
+    fn claude_5_6_snapshot_prices_match_standard_rates() {
+        let pricing: Value = serde_json::from_slice(SNAPSHOT).unwrap();
+        for (name, rates) in [
+            (
+                "claude-opus-5-6",
+                [
+                    ("input_cost_per_token", 4e-6),
+                    ("cache_read_input_token_cost", 2e-7),
+                    ("output_cost_per_token", 2e-5),
+                    ("cache_creation_input_token_cost", 5e-6),
+                    ("cache_creation_input_token_cost_above_1hr", 8e-6),
+                ],
+            ),
+            (
+                "claude-sonnet-5-6",
+                [
+                    ("input_cost_per_token", 2e-6),
+                    ("cache_read_input_token_cost", 1e-7),
+                    ("output_cost_per_token", 1e-5),
+                    ("cache_creation_input_token_cost", 2.5e-6),
+                    ("cache_creation_input_token_cost_above_1hr", 4e-6),
+                ],
+            ),
+        ] {
+            for (field, expected) in rates {
+                assert_eq!(
+                    pricing[name][field].as_f64(),
+                    Some(expected),
+                    "{name}.{field}"
+                );
+            }
         }
     }
 }
